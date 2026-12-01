@@ -215,7 +215,10 @@
       const total = emi * n, interest = total - P;
       if (from !== amtIn) amtIn.value = fmt(P);
       if (from !== rateIn) rateIn.value = (+rate.value).toFixed(1);
-      if (from !== tenIn) tenIn.value = n;
+      if (tenIn && from !== tenIn) tenIn.value = n;
+      const tn = $('#tenNote'); if (tn) tn.textContent = n + ' months';
+      $$('[data-emi-amt]').forEach(b => b.classList.toggle('active', +b.dataset.emiAmt === P));
+      $$('[data-emi-ten]').forEach(b => b.classList.toggle('active', +b.dataset.emiTen === n));
       $('#emi').textContent = emi.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       $('#pVal').textContent = fmt(P); $('#iVal').textContent = fmt(interest); $('#tVal').textContent = fmt(total);
       const tt = $('#tenTxt'); if (tt) tt.textContent = n;
@@ -235,7 +238,10 @@
     };
     bind(amtIn, amt, (s) => +s.replace(/\D/g, ''));
     bind(rateIn, rate, (s) => parseFloat(s));
-    bind(tenIn, ten, (s) => parseInt(s, 10));
+    if (tenIn) bind(tenIn, ten, (s) => parseInt(s, 10));
+    // Quick amount / tenure chips (EMI page — same design as Apply Now)
+    $$('[data-emi-amt]').forEach(b => b.addEventListener('click', () => { amt.value = b.dataset.emiAmt; amt.dispatchEvent(new Event('input', { bubbles: true })); }));
+    $$('[data-emi-ten]').forEach(b => b.addEventListener('click', () => { ten.value = b.dataset.emiTen; ten.dispatchEvent(new Event('input', { bubbles: true })); }));
     calc();
     // Loan-type chips set a typical rate
     $$('[data-emi-rate]').forEach(b => b.addEventListener('click', () => {
