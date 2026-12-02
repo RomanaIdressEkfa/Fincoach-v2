@@ -3799,7 +3799,7 @@ input[type=range].emi2-rng::-moz-range-thumb { width: 12px; height: 12px; border
 .home .nav-wrap.scrolled { border-radius: 0 0 24px 24px; background: rgba(255,246,249,.94); }
 .home .topbar { background: transparent; border-bottom: 0; }
 .home .nav-wrap > nav::after { content: none; }
-.home .nav-wrap > nav > div:first-child { background: #fff; border: 1px solid #e2a3bb; border-radius: 24px; box-shadow: 0 2px 6px rgba(11,21,48,.06), 0 16px 34px -14px rgba(226,24,103,.28); }
+.home .nav-wrap > nav > div:first-child { background: #fff; border: 0; border-radius: 24px; box-shadow: none; }
 @media (max-width: 1439px) { .home .nav-wrap > nav > div:first-child { margin-left: 1rem; margin-right: 1rem; } }
 .home #hero { padding-top: 0; }
 .home #hero .hs { border-radius: 0 0 32px 32px; }
@@ -4061,7 +4061,7 @@ footer:has(> .ft2) { padding-bottom: 0 !important; }
 .wnav .nav-wrap.scrolled { border-radius: 0 0 24px 24px; background: #fff !important; }
 .wnav .topbar { background: transparent; border-bottom: 0; font-size: 14px; }
 .wnav .nav-wrap > nav::after { content: none; }
-.wnav .nav-wrap > nav > div:first-child { height: 60px; background: #fff; border: 1px solid #e2a3bb; border-radius: 22px; box-shadow: 0 2px 6px rgba(11,21,48,.06), 0 16px 34px -14px rgba(226,24,103,.28); }
+.wnav .nav-wrap > nav > div:first-child { height: 60px; background: #fff; border: 0; border-radius: 22px; box-shadow: none; }
 @media (min-width: 768px) { .wnav .nav-wrap > nav > div:first-child { height: 66px; } }
 @media (max-width: 1439px) { .wnav .nav-wrap > nav > div:first-child { margin-left: 1rem; margin-right: 1rem; } }
 .wnav .nav-pill { background: transparent; border: 0; box-shadow: none; }
@@ -4225,7 +4225,7 @@ section:has(> .panel.bg-grad.tr-cta) > .panel.bg-grad.tr-cta { background: #fdee
 @media (min-width: 1024px) {
   .wnav .nav-wrap:not(.scrolled) .topbar > div { height: 53px; max-width: 1355px; width: calc(100% - 30px); padding-left: 25px; padding-right: 25px; }
   .wnav .nav-wrap > nav > div:first-child { max-width: 1355px; width: calc(100% - 30px); margin-left: auto !important; margin-right: auto !important;
-    height: 65px; padding: 0 10px 0 25px; border-radius: 100px; border: 1px solid #e2a3bb; box-shadow: 0 2px 6px rgba(11,21,48,.06), 0 16px 34px -14px rgba(226,24,103,.28); }
+    height: 65px; padding: 0 10px 0 25px; border-radius: 100px; border: 0; box-shadow: none; }
   .wnav .nav-link, .wnav .nav-text-btn { font-size: 14px; }
   .wnav .nav-wrap > nav > div:first-child img { height: 30px; width: auto; }
 }
@@ -4573,7 +4573,7 @@ main:has(.ab9-hero) > section:last-of-type { padding-bottom: 48px !important; }
 .phero .nav-wrap.scrolled { border-radius: 0 0 24px 24px; background: #fff !important; }
 .phero .topbar { background: transparent; border-bottom: 0; }
 .phero .nav-wrap > nav::after { content: none; }
-.phero .nav-wrap > nav > div:first-child { background: #fff; border: 1px solid #e2a3bb; border-radius: 24px; box-shadow: 0 2px 6px rgba(11,21,48,.06), 0 16px 34px -14px rgba(226,24,103,.28); }
+.phero .nav-wrap > nav > div:first-child { background: #fff; border: 0; border-radius: 24px; box-shadow: none; }
 @media (max-width: 1439px) { .phero .nav-wrap > nav > div:first-child { margin-left: 1rem; margin-right: 1rem; } }
 .phero .nav-pill { background: transparent; border: 0; box-shadow: none; }
 .phero #pageHero { padding-top: 0; }
@@ -4881,3 +4881,29 @@ html body:not(#x1):not(#x2):not(#x3):not(#x4):not(#x5) main h2.tr-find-h.font-he
 html body .ab5-pledge, html body .emi2-out, html body .lp2-help, html body .bg2-news, html body .ps2-cta, html body .dl-help,
 html body .ab10-card-mission .ab10-card-in, html body .ap5-side, html body .ps3-tip { background: linear-gradient(160deg, #1c2a52, #162246) !important; }
 html body .ab10-card-vision .ab10-card-in, html body .ab8-cta { background: #ec3a6c !important; }
+
+/* Nav card: plain white, no border; soft grey drop shadow only */
+.home .nav-wrap:not(.scrolled) > nav > div:first-child,
+.wnav .nav-wrap:not(.scrolled) > nav > div:first-child,
+.phero .nav-wrap:not(.scrolled) > nav > div:first-child {
+  border: 0;
+  box-shadow: 0 10px 24px -12px rgba(11,21,48,.18), 0 2px 6px -2px rgba(11,21,48,.06);
+}
+
+/* Hero + header band: richer pink so it no longer reads as white */
+.wnav .nav-wrap:not(.scrolled), .home .nav-wrap:not(.scrolled), .phero .nav-wrap:not(.scrolled),
+.wnav:has(.ab10-hero) .nav-wrap:not(.scrolled) { background: #feecf2; }
+.wnav main > section:first-of-type > div:first-child:not(.ab9-hero):not(.ab10-hero):not(.hs) { background: linear-gradient(180deg, #feecf2 0%, #fce0ea 100%) !important; }
+.ab10-hero, .home .hs, .phero .lp3-hero { background: linear-gradient(180deg, #feecf2 0%, #fce0ea 100%); }
+
+/* About — FinCoach Story: trim the big top/bottom padding */
+.ab11-story { padding-top: 2rem; padding-bottom: 2rem; }
+@media (min-width: 768px) { .ab11-story { padding-top: 2.5rem; padding-bottom: 2.5rem; } }
+@media (min-width: 1024px) { .ab11-story { padding-top: 3rem; padding-bottom: 3rem; } }
+
+/* FAQ topic cards: no tile behind the icon */
+.fq2-topic i, .fq2-topic.chip.active i { background: none; width: auto; height: auto; display: inline-block; font-size: 1.35rem; }
+.fq2-topic.chip.active i { color: #ff5c8a; }
+
+/* Home — mobile app section: same pink as the hero */
+.ap3 { background: linear-gradient(180deg, #feecf2 0%, #fce0ea 100%) !important; }
