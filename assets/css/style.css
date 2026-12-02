@@ -2998,7 +2998,7 @@ body.lm-lock { overflow: hidden; }
 /* divider + bottom */
 .ft2-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14) 15%, rgba(232,32,90,.45) 50%, rgba(255,255,255,.14) 85%, transparent); }
 .ft2 .footer-logo img { height: 40px; }
-@media (min-width: 768px) { .ft2 .footer-logo img { height: 46px; } }
+@media (min-width: 768px) { .ft2 .footer-logo img { height: 38px; } }
 .ft2 .social { transition: transform .25s, box-shadow .25s; }
 .ft2 .social:hover { transform: translateY(-3px); box-shadow: 0 12px 22px -10px rgba(0,0,0,.6); }
 @media (min-width: 1024px) { .ft2-box { margin-top: -1.7rem; } }
