@@ -1007,9 +1007,9 @@
     const amtIn = $('#apAmount'), amtRange = $('#apAmtRange'), tenSel = $('#apTenure');
     let cur = 1;
 
-    const PRODUCT = { personal: 'Personal Loan', auto: 'Car & Bike Loan', home: 'Home Loan', card: 'Credit Card', sme: 'SME Loan', other: 'Personal Loan' };
-    const ICON = { personal: 'fa-user', auto: 'fa-car-side', home: 'fa-house', card: 'fa-credit-card', sme: 'fa-store', other: 'fa-ellipsis' };
-    const BASE = { personal: 9, auto: 9.5, home: 8.5, card: 9, sme: 10.5, other: 9 };
+    const PRODUCT = { personal: 'Personal Loan', auto: 'Car & Bike Loan', home: 'Home Loan', card: 'Credit Card', sme: 'SME Loan', medical: 'Medical Loan', other: 'Personal Loan' };
+    const ICON = { personal: 'fa-user', auto: 'fa-car-side', home: 'fa-house', card: 'fa-credit-card', sme: 'fa-store', medical: 'fa-kit-medical', other: 'fa-ellipsis' };
+    const BASE = { personal: 9, auto: 9.5, home: 8.5, card: 9, sme: 10.5, medical: 10, other: 9 };
     const emiOf = (P, rate, n) => { const r = rate / 12 / 100; return r ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : P / n; };
     const typeVal = () => $('input[name=type]:checked', apForm).value;
     const radio = (name) => ($('input[name="' + name + '"]:checked', apForm) || {}).value;
@@ -1195,18 +1195,16 @@
         const fit = P > l.max ? 'fair' : ratio <= 0.4 ? 'high' : ratio <= 0.55 ? 'good' : 'fair';
         return { ...l, rate, emi, fit };
       }).sort((a, b) => order[a.fit] - order[b.fit] || a.rate - b.rate);
-      const FIT = { high: ['el-high', 'fa-circle-check', 'High chance', 92], good: ['el-good', 'fa-thumbs-up', 'Good chance', 74], fair: ['el-fair', 'fa-circle-info', 'Fair chance', 48] };
       $('#resCount').textContent = rows.length;
       $('#resRows').innerHTML = rows.map((x, k) => {
-        const [cls, ic, txt] = FIT[x.fit];
         return '<article class="ap5-offer' + (k === 0 ? ' is-best' : '') + '">' +
           (k === 0 ? '<span class="ap5-best"><i class="fa-solid fa-crown"></i> Best match</span>' : '') +
           '<div class="ap5-o-lender"><span class="ap5-o-logo"><img src="' + x.logo + '" alt="" /></span><div><b>' + x.name + '</b></div></div>' +
           '<div class="ap5-o-cell"><small>Interest rate</small><b class="ap5-o-rate">' + x.rate.toFixed(2) + '%</b></div>' +
           '<div class="ap5-o-cell"><small>Monthly EMI</small><b>৳' + money(x.emi) + '</b></div>' +
           '<div class="ap5-o-cell"><small>Max amount</small><b>৳' + money(x.max) + '</b></div>' +
-          '<div class="ap5-o-cell ap5-o-fit"><small>Approval</small><span class="el-pill ' + cls + '"><i class="fa-solid ' + ic + '"></i> ' + txt + '</span></div>' +
-          '<div class="ap5-o-cta"><a href="#" data-login-open="register" class="btn ' + (k === 0 ? 'btn-primary' : 'btn-dark') + ' !py-3 !px-6">Apply</a><small>Fee ' + x.fee + '</small></div>' +
+          '<div class="ap5-o-cell"><small>Processing fee</small><b>' + x.fee + '</b></div>' +
+          '<div class="ap5-o-cta"><a href="#" data-login-open="register" class="btn ' + (k === 0 ? 'btn-primary' : 'btn-dark') + ' !py-3 !px-6">Apply</a></div>' +
         '</article>';
       }).join('');
       $$('.ap5-check li').forEach(li => li.classList.add('is-done'));
