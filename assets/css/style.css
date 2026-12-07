@@ -4937,3 +4937,42 @@ html body .ab10-card-vision .ab10-card-in, html body .ab8-cta { background: #ec3
 
 /* Footer — social icons sit on the same line as the "fincoach" wordmark (the logo mark rises above it, so plain centring looks too high) */
 @media (min-width: 640px) { .ft2-brand > div { translate: 0 4px; } }
+
+/* Site-wide — boxes / cards: no pink colour shadow (at rest or on hover).
+   About pledge cards, blog cards, loan feature / other-loan / document / eligibility cards, post key-points + stat + share boxes,
+   home "how it works" steps, about hero back card, FAQ search box. Buttons, icons and input focus rings are not touched. */
+html body .ab8-val, html body .ab8-val:hover,
+html body .bg2-card:hover, html body .lp2-feat:hover, html body .lp2-other:hover, html body .el2-doc:hover,
+html body.home .hw-step:hover,
+html body .el2-card, html body .ps2-key, html body .ps3-stat, html body .ps3-actions, html body .fcx-card-back,
+html body .fq2-search input { box-shadow: none !important; }
+html body .fq2-search input:focus { box-shadow: 0 0 0 5px rgba(232,32,90,.12) !important; }
+
+/* Contact — Wallex-style row: message form on the left, one "Get in touch" block with the phone number on the right */
+.ct9 { max-width: 1040px; display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 1024px) { .ct9 { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4.5rem; } }
+.ct9-side { max-width: 26rem; }
+.ct9-h { font-family: "Urbanist", sans-serif; font-weight: 600; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+.ct9-p { margin-top: .9rem; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.ct9-call { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); width: 100%;
+  font-family: "Urbanist", sans-serif; font-weight: 600; font-size: 1.35rem; letter-spacing: -.01em; color: var(--ink); transition: color .2s; }
+.ct9-call i { font-size: 1.05rem; color: var(--brand); background: none; }
+.ct9-call:hover { color: var(--brand); }
+@media (max-width: 1023px) { .ct9-side { max-width: 34rem; margin: 0 auto; text-align: center; } .ct9-call { justify-content: center; } }
+
+/* Site-wide — cards: plain white, no pink fade inside the box (About pledge cards, blog-post key points, loan featured offer) */
+html body .ab8-val, html body .ps2-key, html body .of-feat { background: #fff !important; }
+
+/* Contact — wider form, larger "Get in touch" block so the right side is not empty */
+.ct9 { max-width: 1240px; }
+@media (min-width: 1024px) {
+  .ct9 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4rem; }
+  .ct9-side { max-width: none; }
+  .ct9-h { font-size: clamp(34px, 3.3vw, 46px); line-height: 1.12; }
+  .ct9-p { margin-top: 1.1rem; font-size: 18px; line-height: 1.6; }
+  .ct9-call { margin-top: 2rem; padding-top: 2rem; font-size: 1.75rem; gap: 1rem; }
+  .ct9-call i { font-size: 1.3rem; }
+}
+
+/* Loan pages — "Who can apply & what you'll need" panel: one flat light pink, no gradient */
+html body .el2 { background: #fef2f6 !important; }
