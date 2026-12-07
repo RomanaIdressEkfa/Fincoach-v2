@@ -4930,3 +4930,10 @@ html body .ab10-card-vision .ab10-card-in, html body .ab8-cta { background: #ec3
 /* Loan page — "Explore other loans" cards: clearer card edge + lift */
 .lp2-other { background: #fff !important; border: 1px solid #e6d9df !important; box-shadow: 0 2px 4px rgba(11,21,48,.04), 0 14px 30px -18px rgba(11,21,48,.22); }
 .lp2-other:hover { border-color: #f2a9c2 !important; box-shadow: 0 2px 4px rgba(11,21,48,.04), 0 24px 44px -22px rgba(232,32,90,.35); }
+
+/* Home — stats (Positive Reviews …): no outer border around the box */
+.st4 { box-shadow: none !important; }
+.st4::before { content: none !important; }
+
+/* Footer — social icons sit on the same line as the "fincoach" wordmark (the logo mark rises above it, so plain centring looks too high) */
+@media (min-width: 640px) { .ft2-brand > div { translate: 0 4px; } }
