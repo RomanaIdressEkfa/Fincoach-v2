@@ -4976,3 +4976,14 @@ html body .ab8-val, html body .ps2-key, html body .of-feat { background: #fff !i
 
 /* Loan pages — "Who can apply & what you'll need" panel: one flat light pink, no gradient */
 html body .el2 { background: #fef2f6 !important; }
+
+/* Mobile: form fields at 16px so iOS Safari does not zoom the page on focus.
+   The large amount / rate / OTP inputs are already above 16px and keep their size. */
+@media (max-width: 1023px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.emi2-box input):not(.ap5-amt input):not(.otp input),
+  select, textarea { font-size: 16px !important; }
+}
+
+/* Top-bar store icons: larger invisible tap area, icon size unchanged */
+.tb-store { position: relative; }
+.tb-store::after { content: ""; position: absolute; inset: -10px -7px; }
